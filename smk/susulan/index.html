@@ -14,19 +14,20 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-image: url('https://nafiszain90-gif.github.io/asas/batiksmk.png');
-	background-repeat: repeat;
-            color: #333;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 1px;
-            box-sizing: border-box;
+      background-image: url('https://nafiszain90-gif.github.io/asas/batiksmk.png');
+      background-repeat: repeat;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
     }
 
     .container {
+      width: 100%;
       max-width: 1000px;
       margin: 0 auto;
     }
@@ -54,7 +55,7 @@
     /* Grid untuk 3 kolom kelas */
     .grid-kelas {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
     }
 
@@ -101,7 +102,9 @@
     }
 
     .btn-soal {
-      display: block;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       text-decoration: none;
       padding: 12px 15px;
       background-color: #f8f9fa;
@@ -109,6 +112,7 @@
       border: 1px solid #e0e6ed;
       border-radius: 6px;
       font-weight: 500;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
 
@@ -119,8 +123,84 @@
     }
 
     .btn-soal span {
-      float: right;
       color: #95a5a6;
+    }
+
+    /* Modal & Iframe */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.65);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 900px;
+      height: 88vh;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background-color: #2c3e50;
+      color: #ffffff;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-close {
+      background-color: #e74c3c;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-close:hover {
+      background-color: #c0392b;
+    }
+
+    .iframe-wrapper {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background-color: #f4f7f6;
+    }
+
+    .iframe-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
     }
   </style>
 </head>
@@ -140,22 +220,22 @@
         <div class="card-body">
           <ul class="link-list">
             <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoKe1I9QVk86VlGSN6lc8zh9XQiSiRZoMStbcYkdYdwdt0ew/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoKe1I9QVk86VlGSN6lc8zh9XQiSiRZoMStbcYkdYdwdt0ew/viewform?usp=publish-editor" class="btn-soal" data-judul="Kelas X - Bhs Indonesia | S1N191">
                 Bhs Indonesia | S1N191 <span>&rarr;</span>
               </a>
             </li>
             <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSevuEeser6X6TdQDTe3SCgxX556DMtS31B7S0Ak3wnGqe165g/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSevuEeser6X6TdQDTe3SCgxX556DMtS31B7S0Ak3wnGqe165g/viewform?usp=publish-editor" class="btn-soal" data-judul="Kelas X - PPKN | N1N231">
                 PPKN | N1N231<span>&rarr;</span>
               </a>
             </li>
             <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLScQKicrR_TcAWuw2Zp68EbrDSnoL2eud-i1PMmNoPnslbKvKA/viewform?usp=dialog" target="_blank" class="btn-soal">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScQKicrR_TcAWuw2Zp68EbrDSnoL2eud-i1PMmNoPnslbKvKA/viewform?usp=dialog" class="btn-soal" data-judul="Kelas X - Informatika | T1N291">
                 Informatika | T1N291<span>&rarr;</span>
               </a>
             </li>
             <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdytgu9-uzD4yLinHjyfal0QIDD9U2bM9QyRVF89BzKApUVgA/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdytgu9-uzD4yLinHjyfal0QIDD9U2bM9QyRVF89BzKApUVgA/viewform?usp=publish-editor" class="btn-soal" data-judul="Kelas X - Seni | U1D221">
                 Seni | U1D221<span>&rarr;</span>
               </a>
             </li>
@@ -169,21 +249,20 @@
         <div class="card-body">
           <ul class="link-list">
             <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdNlZEhPist-wPxsUhkTTWR_r5GxIvx8939YF4DaoFLeqxyNw/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdNlZEhPist-wPxsUhkTTWR_r5GxIvx8939YF4DaoFLeqxyNw/viewform?usp=publish-editor" class="btn-soal" data-judul="Kelas XI - Bhs Indonesia | S2N192">
                 Bhs Indonesia | S2N192<span>&rarr;</span>
               </a>
             </li>
             <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfVwWKmXbesOAQF5G5oeCNGz07NnuWNmj-ifZ6yCB6vhvyLmQ/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfVwWKmXbesOAQF5G5oeCNGz07NnuWNmj-ifZ6yCB6vhvyLmQ/viewform?usp=publish-editor" class="btn-soal" data-judul="Kelas XI - PPKN | N2N23">
                 PPKN | N2N23<span>&rarr;</span>
               </a>
             </li>
             <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHWzSrC-oAyy5U-VHc2eH9Fjxsw2saSJmZS2uIYdyR5MvE8w/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHWzSrC-oAyy5U-VHc2eH9Fjxsw2saSJmZS2uIYdyR5MvE8w/viewform?usp=publish-editor" class="btn-soal" data-judul="Kelas XI - KK PPLG | S2N262">
                 KK PPLG | S2N262<span>&rarr;</span>
               </a>
             </li>
-            
           </ul>
         </div>
       </div>
@@ -194,22 +273,22 @@
         <div class="card-body">
           <ul class="link-list">
             <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLScDFHlQCVqTKBSIuoWMGTWARasS3c7tYDGwwKuanUd1gb3OQw/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScDFHlQCVqTKBSIuoWMGTWARasS3c7tYDGwwKuanUd1gb3OQw/viewform?usp=publish-editor" class="btn-soal" data-judul="Kelas XII - Bhs Indonesia | U3N181">
                 Bhs Indonesia | U3N181<span>&rarr;</span>
               </a>
             </li>
             <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdJNj0k8IHbQBIjUNhWRG87GwttirmjopUoI6rgylHlZH-w7A/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdJNj0k8IHbQBIjUNhWRG87GwttirmjopUoI6rgylHlZH-w7A/viewform?usp=publish-editor" class="btn-soal" data-judul="Kelas XII - PPKN Prg. 4Th | J3T203">
                 PPKN Prg. 4Th | J3T203<span>&rarr;</span>
               </a>
             </li>
             <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSf4Q6a_SHc6WmehiJ5oj63LXzJ1-joMvJ-a3Kr027jViNMg_Q/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSf4Q6a_SHc6WmehiJ5oj63LXzJ1-joMvJ-a3Kr027jViNMg_Q/viewform?usp=publish-editor" class="btn-soal" data-judul="Kelas XII - PJOK | N3N202">
                 PJOK | N3N202<span>&rarr;</span>
               </a>
             </li>
             <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSeXKf1FN9YFoBc8YnM3OOZWkbZvidPu-VjVj7prnvI5faSbEQ/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSeXKf1FN9YFoBc8YnM3OOZWkbZvidPu-VjVj7prnvI5faSbEQ/viewform?usp=publish-editor" class="btn-soal" data-judul="Kelas XII - KK PPLG | S3N261">
                 KK PPLG | S3N261<span>&rarr;</span>
               </a>
             </li>
@@ -219,6 +298,72 @@
 
     </div>
   </div>
+
+  <!-- MODAL IFRAME SOAL -->
+  <div class="modal-overlay" id="modalSoal" role="dialog" aria-modal="true" aria-labelledby="modalJudul">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="modalJudul">Soal Ujian</div>
+        <button type="button" class="btn-close" id="btnTutupModal">&times; Tutup</button>
+      </div>
+      <div class="iframe-wrapper">
+        <iframe id="iframeSoal" src="" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modalSoal');
+    const iframe = document.getElementById('iframeSoal');
+    const modalJudul = document.getElementById('modalJudul');
+    const btnTutup = document.getElementById('btnTutupModal');
+    const linkSoal = document.querySelectorAll('.btn-soal');
+
+    function formatEmbedUrl(url) {
+      try {
+        const parsed = new URL(url);
+        if (!parsed.searchParams.has('embedded')) {
+          parsed.searchParams.set('embedded', 'true');
+        }
+        return parsed.toString();
+      } catch (e) {
+        return url + (url.includes('?') ? '&' : '?') + 'embedded=true';
+      }
+    }
+
+    linkSoal.forEach((link) => {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        const href = this.getAttribute('href');
+        const judul = this.getAttribute('data-judul') || this.textContent.trim();
+
+        modalJudul.textContent = judul;
+        iframe.src = formatEmbedUrl(href);
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function tutupModal() {
+      modal.classList.remove('active');
+      iframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    btnTutup.addEventListener('click', tutupModal);
+
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) {
+        tutupModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && modal.classList.contains('active')) {
+        tutupModal();
+      }
+    });
+  </script>
 
 </body>
 </html>
