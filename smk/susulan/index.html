@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Ujian Susulan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('https://nafiszain90-gif.github.io/asas/batiksmk.png');
+	background-repeat: repeat;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1px;
+            box-sizing: border-box;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    header h1 {
+      color: #2c3e50;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+
+    /* Grid untuk 3 kolom kelas */
+    .grid-kelas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    /* Kartu per kelas */
+    .card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-header {
+      padding: 15px 20px;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    /* Warna berbeda untuk tiap kelas */
+    .kelas-10 .card-header { background-color: #3498db; }
+    .kelas-11 .card-header { background-color: #2ecc71; }
+    .kelas-12 .card-header { background-color: #e67e22; }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .link-list {
+      list-style: none;
+    }
+
+    .link-list li {
+      margin-bottom: 12px;
+    }
+
+    .link-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-soal {
+      display: block;
+      text-decoration: none;
+      padding: 12px 15px;
+      background-color: #f8f9fa;
+      color: #2c3e50;
+      border: 1px solid #e0e6ed;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn-soal:hover {
+      background-color: #eef2f7;
+      border-color: #bdc3c7;
+      padding-left: 20px;
+    }
+
+    .btn-soal span {
+      float: right;
+      color: #95a5a6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Daftar Soal ASAS Susulan</h1>
+      <p>Silakan pilih mata pelajaran sesuai dengan jenjang kelas masing-masing</p>
+    </header>
+
+    <div class="grid-kelas">
+      
+      <!-- KELOMPOK KELAS X -->
+      <div class="card kelas-10">
+        <div class="card-header">KELAS X</div>
+        <div class="card-body">
+          <ul class="link-list">
+            <li>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoKe1I9QVk86VlGSN6lc8zh9XQiSiRZoMStbcYkdYdwdt0ew/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+                Bhs Indonesia | S1N191 <span>&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSevuEeser6X6TdQDTe3SCgxX556DMtS31B7S0Ak3wnGqe165g/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+                PPKN | N1N231<span>&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScQKicrR_TcAWuw2Zp68EbrDSnoL2eud-i1PMmNoPnslbKvKA/viewform?usp=dialog" target="_blank" class="btn-soal">
+                Informatika | T1N291<span>&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdytgu9-uzD4yLinHjyfal0QIDD9U2bM9QyRVF89BzKApUVgA/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+                Seni | U1D221<span>&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- KELOMPOK KELAS XI -->
+      <div class="card kelas-11">
+        <div class="card-header">KELAS XI</div>
+        <div class="card-body">
+          <ul class="link-list">
+            <li>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdNlZEhPist-wPxsUhkTTWR_r5GxIvx8939YF4DaoFLeqxyNw/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+                Bhs Indonesia | S2N192<span>&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfVwWKmXbesOAQF5G5oeCNGz07NnuWNmj-ifZ6yCB6vhvyLmQ/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+                PPKN | N2N23<span>&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHWzSrC-oAyy5U-VHc2eH9Fjxsw2saSJmZS2uIYdyR5MvE8w/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+                KK PPLG | S2N262<span>&rarr;</span>
+              </a>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+
+      <!-- KELOMPOK KELAS XII -->
+      <div class="card kelas-12">
+        <div class="card-header">KELAS XII</div>
+        <div class="card-body">
+          <ul class="link-list">
+            <li>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScDFHlQCVqTKBSIuoWMGTWARasS3c7tYDGwwKuanUd1gb3OQw/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+                Bhs Indonesia | U3N181<span>&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdJNj0k8IHbQBIjUNhWRG87GwttirmjopUoI6rgylHlZH-w7A/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+                PPKN Prg. 4Th | J3T203<span>&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSf4Q6a_SHc6WmehiJ5oj63LXzJ1-joMvJ-a3Kr027jViNMg_Q/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+                PJOK | N3N202<span>&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSeXKf1FN9YFoBc8YnM3OOZWkbZvidPu-VjVj7prnvI5faSbEQ/viewform?usp=publish-editor" target="_blank" class="btn-soal">
+                KK PPLG | S3N261<span>&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
