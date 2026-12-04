@@ -55,6 +55,34 @@
         }
     </style>
 </head>
+
+	<script>
+        // 1. Menonaktifkan Klik Kanan
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // 2. Menonaktifkan Tombol F12 dan Kombinasi Keyboard Tertentu
+        document.addEventListener('keydown', function(e) {
+            // Mencegah tombol F12
+            if (e.key === 'F12') {
+                e.preventDefault();
+            }
+
+            // Mencegah Ctrl+Shift+I (Inspect Element)
+            // Mencegah Ctrl+Shift+J (Console)
+            // Mencegah Ctrl+Shift+C (Inspect Element Mode)
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) {
+                e.preventDefault();
+            }
+
+            // Mencegah Ctrl+U (View Source)
+            if (e.ctrlKey && (e.key === 'U' || e.key === 'u')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+	
 <body>
 
 <div class="container">
